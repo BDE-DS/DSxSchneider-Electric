@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schneider Electric Secure Power × Digital Scholar — AI Enablement Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F5EDD6;
+    --gold-pale: #FBF7EE;
+    --ink: #1A1410;
+    --ink-mid: #3D3228;
+    --ink-soft: #6B5C4E;
+    --ink-muted: #9E8E82;
+    --cream: #FDFAF5;
+    --cream-dark: #F3EDE3;
+    --white: #FFFFFF;
+    --border: rgba(201,168,76,0.25);
+    --border-light: rgba(201,168,76,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.10);
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative; z-index: 1;
+  }
+  .brand-mark {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .confidential-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+  .cover-body { position: relative; z-index: 1; }
+  .cover-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cover-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5vw, 60px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.12;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .cover-title span { color: var(--gold); font-style: italic; }
+  .cover-subtitle {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 56px;
+    max-width: 560px;
+    line-height: 1.65;
+  }
+  .cover-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 820px;
+  }
+  .meta-item {
+    padding: 20px 24px;
+    border-right: 1px solid rgba(201,168,76,0.15);
+  }
+  .meta-item:last-child { border-right: none; }
+  .meta-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    margin-bottom: 6px;
+  }
+  .meta-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .cover-bottom {
+    position: relative; z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding-top: 28px;
+  }
+  .prepared-by {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+  }
+  .prepared-by strong {
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+    display: block;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .contact-info {
+    text-align: right;
+    font-size: 11px;
+    color: rgba(201,168,76,0.55);
+    line-height: 1.8;
+  }
+
+  /* MAIN */
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 56px 40px;
+  }
+
+  /* OBJECTIVE BLOCK */
+  .objective-block {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 36px 42px;
+    margin-bottom: 52px;
+    position: relative;
+    overflow: hidden;
+  }
+  .objective-block::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12);
+  }
+  .obj-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .objective-block p {
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.75;
+    max-width: 660px;
+    position: relative; z-index: 1;
+  }
+  .objective-block p strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  /* SECTION HEADER */
+  .section-header { margin-bottom: 26px; }
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 60px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3.6vw, 36px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border-light);
+    margin: 40px 0;
+  }
+
+  /* PHASE OVERVIEW PILLS */
+  .phase-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .phase-pill {
+    border-radius: 14px;
+    padding: 19px 21px;
+    position: relative;
+    overflow: hidden;
+  }
+  .phase-pill.p1 { background: var(--ink); }
+  .phase-pill.p2 { background: var(--ink-mid); }
+  .phase-pill.p3 { background: #4A3D2E; }
+  .phase-pill::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .pill-tag {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .pill-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .pill-desc {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+
+  /* MODULE CARDS */
+  .modules-section { margin-bottom: 40px; }
+  .module-card {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .module-header {
+    background: var(--ink);
+    padding: 15px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .module-header-left { display: flex; align-items: center; gap: 16px; }
+  .module-num {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    white-space: nowrap;
+  }
+  .module-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .module-body { padding: 18px 28px; }
+  .module-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 13px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .module-topics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 20px;
+    margin-bottom: 13px;
+  }
+  .topic-item {
+    font-size: 13px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.42;
+  }
+  .topic-item::before {
+    content: '–';
+    color: var(--gold);
+    flex-shrink: 0;
+    font-size: 12px;
+    margin-top: 1px;
+  }
+  .module-outcome {
+    background: var(--gold-pale);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--ink-mid);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .module-outcome strong {
+    color: var(--gold);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  /* PHASE LABEL BANNER */
+  .phase-banner {
+    border-radius: 16px;
+    padding: 24px 32px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .phase-banner.p1 { background: var(--ink); }
+  .phase-banner.p2 { background: var(--ink-mid); }
+  .phase-banner.p3 { background: #4A3D2E; }
+  .phase-banner::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .phase-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; left: -50px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+  }
+  .pb-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    position: relative; z-index: 1;
+  }
+  .pb-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.18;
+    margin-bottom: 10px;
+    position: relative; z-index: 1;
+  }
+  .pb-meta {
+    font-size: 13px;
+    color: rgba(201,168,76,0.6);
+    position: relative; z-index: 1;
+  }
+  .pb-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 12px;
+    line-height: 1.65;
+    max-width: 660px;
+    position: relative; z-index: 1;
+  }
+
+  /* DEPARTMENT / TOOL / USE-CASE CARDS */
+  .dept-section { margin-bottom: 44px; }
+  .dept-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .dept-card {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .dept-header {
+    background: var(--ink);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dept-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .dept-body { padding: 0; }
+  .dept-row {
+    padding: 12px 28px;
+    border-bottom: 1px solid var(--border-light);
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .dept-row:last-child { border-bottom: none; }
+  .dept-row-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .dept-row-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* INCLUSIONS */
+  .inclusions {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 26px 30px;
+    margin-bottom: 44px;
+  }
+  .inclusions h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .inclusions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  .inclusion-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .tick {
+    width: 18px; height: 18px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 18px;
+  }
+
+  /* DELIVERY TABLE */
+  .delivery-table {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 44px;
+  }
+  .delivery-row {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .delivery-row:last-child { border-bottom: none; }
+  .delivery-label {
+    background: var(--gold-pale);
+    padding: 11px 22px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-mid);
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--border);
+  }
+  .delivery-value {
+    padding: 11px 22px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+  }
+
+  /* NOTES / COMMERCIALS */
+  .notes-section {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 28px 36px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .notes-section::before {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .notes-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 13px;
+    position: relative; z-index: 1;
+  }
+  .note-item {
+    display: flex;
+    gap: 14px;
+    font-size: 13.5px;
+    color: rgba(253,250,245,0.6);
+    margin-bottom: 8px;
+    line-height: 1.55;
+    position: relative; z-index: 1;
+  }
+  .note-item::before {
+    content: '↗';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .note-item:last-child { margin-bottom: 0; }
+
+  /* COST TABLE */
+  .cost-table {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .cost-row {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    border-bottom: 1px solid var(--border-light);
+    padding: 13px 24px;
+    gap: 16px;
+    align-items: center;
+  }
+  .cost-row:last-child { border-bottom: none; }
+  .cost-row.total {
+    background: var(--gold-pale);
+  }
+  .cost-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .cost-desc {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-top: 4px;
+    font-weight: 400;
+  }
+  .cost-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gold);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .cost-row.total .cost-value { color: var(--ink); }
+  .cost-row.total .cost-label { color: var(--ink); }
+
+  /* ABOUT */
+  .about-section {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 36px 42px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-section::before {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .about-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 18px;
+  }
+  .avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.12);
+    border: 2px solid rgba(201,168,76,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .about-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .about-title-line {
+    font-size: 13px;
+    color: rgba(201,168,76,0.65);
+    margin-top: 3px;
+    font-weight: 300;
+  }
+  .about-section p {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.62);
+    line-height: 1.62;
+    max-width: 660px;
+    position: relative; z-index: 1;
+    margin-bottom: 6px;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+    position: relative; z-index: 1;
+  }
+  .astat {
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .astat .aval {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .astat .albl {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.4;
+  }
+
+  /* CTA BLOCK */
+  .cta-block {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 38px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .cta-block::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+  }
+  .cta-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    position: relative; z-index: 1;
+  }
+  .cta-block p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    max-width: 540px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+  .cta-contact {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 8px;
+    position: relative; z-index: 1;
+  }
+  .cta-links {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    position: relative; z-index: 1;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--ink);
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-brand {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+  }
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    width: 100%;
+    text-align: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  @media print {
+    .module-card, .phase-banner, .phase-pill, .inclusions, .avatar {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .dept-row, .cost-row, .delivery-row, .note-item, .topic-item, .inclusion-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .cover { padding: 40px 28px; }
+    .cover-bottom { flex-direction: column; gap: 20px; }
+    .contact-info { text-align: left; }
+    .cover-meta-grid { grid-template-columns: 1fr 1fr; }
+    .meta-item { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .meta-item:last-child { border-bottom: none; }
+    .page { padding: 48px 24px; }
+    .objective-block { padding: 32px 28px; }
+    .about-section, .notes-section, .cta-block { padding: 36px 28px; }
+    .footer { padding: 32px 28px; flex-direction: column; align-items: flex-start; }
+    .phase-row-3 { grid-template-columns: 1fr; }
+    .module-topics { grid-template-columns: 1fr; }
+    .module-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .dept-row { grid-template-columns: 1fr; gap: 6px; }
+    .inclusions-grid { grid-template-columns: 1fr 1fr; }
+    .delivery-row { grid-template-columns: 1fr; }
+    .delivery-label { border-right: none; border-bottom: 1px solid var(--border); }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .cost-row { grid-template-columns: 1fr; }
+    .cost-value { text-align: left; margin-top: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="brand-mark">Digital Scholar</div>
+    <div class="confidential-tag">Confidential</div>
+  </div>
+
+  <div class="cover-body">
+    <div class="cover-eyebrow">AI Enablement Programme &middot; Curriculum &amp; Commercial Proposal</div>
+    <h1 class="cover-title">Schneider Electric<br>Secure Power <span>&times; Digital Scholar</span></h1>
+    <p class="cover-subtitle">A three-track AI enablement programme for Secure Power's internal teams, channel partner ecosystem, and internal trainers, built around Microsoft 365 and Copilot for daily work, with Claude and other tools layered in for deeper analysis and automation, converting personal AI productivity into measurable partner business growth.</p>
+    <div class="cover-meta-grid">
+      <div class="meta-item">
+        <div class="meta-label">Track A</div>
+        <div class="meta-value">Internal Teams</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Track B</div>
+        <div class="meta-value">Channel Partners</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Track C</div>
+        <div class="meta-value">Train-the-Trainer</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Geography</div>
+        <div class="meta-value">India-First, Global-Ready</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="prepared-by">
+      <strong>Rishi Jain</strong>
+      Founder, Digital Scholar &middot; Prepared for Manisha Singhal, Project Lead &ndash; Team P3, Secure Power
+    </div>
+    <div class="contact-info">
+      bde@digitalscholar.in<br>
+      digitalscholar.in/corporate-training-2/
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="page">
+
+  <!-- OBJECTIVE -->
+  <div class="objective-block">
+    <div class="obj-label">Programme Objective</div>
+    <p>Secure Power's channel ecosystem spans channel sales, marketing, enablement, and partner organisations across UPS, data centers, edge infrastructure, and services. <strong>This programme is built around two linked outcomes: personal effectiveness, so every participant saves real time, and business effectiveness, so that saved time is redirected into stronger partner marketing, lead generation, sales funnel management, and customer engagement.</strong> Internal teams build on Microsoft 365 and Copilot, with Claude and other tools layered in where deeper analysis or automation is needed. A dedicated Train-the-Trainer track ensures Secure Power's own coaches can cascade this long after the centralised sessions end.</p>
+  </div>
+
+  <!-- PROGRAMME STRUCTURE -->
+  <div class="section-header">
+    <div class="section-eyebrow">Programme Structure</div>
+    <h2 class="section-title">Three tracks. One AI-enabled ecosystem.</h2>
+  </div>
+
+  <div class="phase-row-3">
+    <div class="phase-pill p1">
+      <div class="pill-tag">Track A &middot; Internal Teams</div>
+      <div class="pill-title">AI Foundations + Channel Effectiveness</div>
+      <div class="pill-desc">4 sessions, 90 minutes each, for channel sales, partner account managers, enablement, marketing, and BD. Built on Microsoft 365 and Copilot, moving from delegation to structured outputs, grounded partner analysis, and a live automation build.</div>
+    </div>
+    <div class="phase-pill p2">
+      <div class="pill-tag">Track B &middot; Channel Partners</div>
+      <div class="pill-title">AI for Partner Business Growth</div>
+      <div class="pill-desc">4 sessions, 90 minutes each, for partner owners, sales, marketing, BD, and ops teams. Tool-flexible, built around repeatable marketing, funnel, and growth systems rather than one-off examples.</div>
+    </div>
+    <div class="phase-pill p3">
+      <div class="pill-tag">Track C &middot; Train-the-Trainer</div>
+      <div class="pill-title">Cascade &amp; Coach</div>
+      <div class="pill-desc">5 to 6 sessions, 2 hours each, for selected Secure Power trainers and enablement team members, so they can confidently cascade Tracks A and B after the central sessions close.</div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- TRACK A -->
+  <div class="phase-banner p1">
+    <div class="pb-tag">Track A &mdash; Internal Teams</div>
+    <div class="pb-title">AI Foundations &amp; Channel Effectiveness</div>
+    <div class="pb-meta">4 Sessions &middot; 90 Minutes Each &middot; Channel Sales, Marketing, Enablement, BD</div>
+    <div class="pb-desc">Built on Microsoft 365 and Copilot as the primary daily tool, with Claude and other AI tools layered in as optional depth for analysis and automation. Every example is anchored to Secure Power's channel sales, proposal, and partner-review workflows, not generic office tasks.</div>
+  </div>
+
+  <div class="modules-section">
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 01 &middot; Basic &rarr; Intermediate</div>
+          <div class="module-title">From Prompting to Delegation</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Most corporate AI training stops at "ask better questions." This session pushes past that on day one, building a delegation habit rather than a prompting habit.</div>
+        <div class="module-topics">
+          <div class="topic-item">C.R.A.F.T. as a delegation protocol: defining task, constraints, and success criteria upfront so output needs zero rework</div>
+          <div class="topic-item">Copilot fluency inside Outlook, Word, Excel, and Teams: meeting recaps, Excel formulas explained and built, email threads summarised into decisions</div>
+          <div class="topic-item">The three-layer context concept: standing instructions so you stop re-explaining yourself every session</div>
+          <div class="topic-item">Responsible AI as a live decision tree, applied to real examples in the room, not a warning slide</div>
+          <div class="topic-item">Claude and other tools introduced as optional add-ons for deeper drafting and research, not required for baseline competence</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Every participant leaves with a personal standing-instructions file reused across every Copilot and Claude session going forward, not a one-off prompt list.</div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 02 &middot; Intermediate</div>
+          <div class="module-title">Structured Outputs at Production Speed</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Where most teams plateau is producing one good document. This session builds the muscle to produce ten, at the speed partner reviews actually demand.</div>
+        <div class="module-topics">
+          <div class="topic-item">Partner review decks: brief-to-deck workflow using Copilot and PowerPoint, with Claude as the optional deep-research layer for decks needing real analysis</div>
+          <div class="topic-item">Excel-native AI analysis: partner performance summaries and variance flags built directly inside Excel, with Copilot writing and explaining the formulas</div>
+          <div class="topic-item">Proposal narratives and quotation summaries, with a reusable structure for any new UPS, data center, or edge deal</div>
+          <div class="topic-item">Voice-matching: training the AI tool on Secure Power's approved proposal language so every draft already sounds right</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Teams cut first-draft time on partner-facing documents by half, using a structure they keep, not a single example they forget.</div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 03 &middot; Advanced</div>
+          <div class="module-title">AI-Grounded Partner Intelligence: Marketing, Lead Gen &amp; Funnel</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Moves beyond using AI to write things, into using AI to reason over actual partner data. Builds the templates Track B partners will use.</div>
+        <div class="module-topics">
+          <div class="topic-item">Grounded analysis: feeding real, anonymised partner data into Copilot or Claude's data tools for analysis tied to actual numbers, not plausible guesses</div>
+          <div class="topic-item">Lead segmentation models built once, reused every quarter: by site type, deal size, criticality tier</div>
+          <div class="topic-item">Stuck-deal pattern detection: flagging funnel stages where deals consistently stall, with suggested interventions</div>
+          <div class="topic-item">Co-building the partner business review template Track B will use, not handing it down pre-built</div>
+          <div class="topic-item">Keeping pricing, discount, and contract data out of public AI tools throughout</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Internal teams walk into partner reviews with data-grounded analysis a partner can't easily push back on, not a slide deck of opinions.</div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 04 &middot; Advanced</div>
+          <div class="module-title">Building Your First Automated Workflow</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">The session that separates "I use AI" from "AI runs part of my week without me."</div>
+        <div class="module-topics">
+          <div class="topic-item">Trigger, Action, Result: a framework for identifying which weekly tasks are actually automatable</div>
+          <div class="topic-item">Building one real, working automation live in the room: a customer follow-up sequence, a weekly funnel-review summary, or a meeting-to-action-tracker</div>
+          <div class="topic-item">Scheduled AI tasks: reports, summaries, or alerts generated automatically on a recurring basis</div>
+          <div class="topic-item">Troubleshooting automations when they don't work the first time, since that is the actual skill, not the demo</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Every participant leaves having built and tested one real automation that keeps running after the session ends, not a hypothetical example.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- TRACK B -->
+  <div class="phase-banner p2">
+    <div class="pb-tag">Track B &mdash; Channel Partner Organisations</div>
+    <div class="pb-title">AI for Partner Business Growth</div>
+    <div class="pb-meta">4 Sessions &middot; 90 Minutes Each &middot; Partner Owners, Sales, Marketing, BD, Ops</div>
+    <div class="pb-desc">Tool-flexible by design, since partner AI maturity varies widely. Structured around repeatable systems, not one-off examples, so partners leave with something they keep running after the session ends.</div>
+  </div>
+
+  <div class="modules-section">
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 01 &middot; Basic &rarr; Intermediate</div>
+          <div class="module-title">AI Foundations Built for Speed</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">A shared starting point across partner organisations of very different sizes and AI maturity levels, using whichever tool each partner already has access to.</div>
+        <div class="module-topics">
+          <div class="topic-item">The C.R.A.F.T. delegation framework, adapted for partner roles with zero technical background assumed</div>
+          <div class="topic-item">Responsible use of customer and pricing data: a simple rule partners can actually remember and apply</div>
+          <div class="topic-item">The standing-instructions file concept, so every partner builds a reusable starting point instead of restarting each session</div>
+          <div class="topic-item">A first working prompt library covering each role in the room: sales, marketing, ops</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Every partner organisation leaves with a working starting toolkit, regardless of which AI platform they already use.</div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 02 &middot; Intermediate &rarr; Advanced</div>
+          <div class="module-title">Marketing &amp; Lead Generation at Scale</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Campaign systems, not one-off posts: building a quarter's worth of content and calendar in a single working session.</div>
+        <div class="module-topics">
+          <div class="topic-item">Building a full quarter's campaign calendar and content set live in the room</div>
+          <div class="topic-item">WhatsApp and email cascade sequences with built-in personalisation variables, not generic blasts</div>
+          <div class="topic-item">Customer segmentation and reactivation campaigns built from existing customer lists</div>
+          <div class="topic-item">Landing page and website copy review, with a before/after rewrite exercise live in the room</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Partner marketing teams leave with a full quarter's campaign calendar and three cascade sequences ready to deploy, not a single example post.</div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 03 &middot; Advanced</div>
+          <div class="module-title">Funnel Intelligence &amp; Sales Execution</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Moves the partner sales team from gut-feel pipeline reviews to a structured, AI-assisted funnel system.</div>
+        <div class="module-topics">
+          <div class="topic-item">Funnel review as a system, not a meeting: a repeatable weekly format with built-in stuck-deal flagging</div>
+          <div class="topic-item">Opportunity prioritisation using a structured scoring framework, not gut feel</div>
+          <div class="topic-item">Objection-handling scripts generated and stress-tested against real customer pushback collected from the room</div>
+          <div class="topic-item">Customer-specific pitch notes: turning a generic product pitch into something tailored per account in minutes</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Partner sales teams run a self-sufficient weekly funnel review they don't need external help to maintain.</div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 04 &middot; Advanced / Owner Track</div>
+          <div class="module-title">Owner/CEO Growth Operating System</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Aimed at partner owners and CEOs directly: an operating rhythm for growth, not just day-to-day output.</div>
+        <div class="module-topics">
+          <div class="topic-item">Quarterly business review template built around the partner's actual numbers, not a generic format</div>
+          <div class="topic-item">Marketing ROI review: connecting campaign spend to actual pipeline outcomes in plain language</div>
+          <div class="topic-item">A simple AI-assisted growth roadmap: three specific moves for the next quarter, ranked by effort vs impact</div>
+          <div class="topic-item">Customer retention playbook: identifying at-risk accounts before they churn</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Partner leadership leaves with an operating rhythm, weekly funnel plus quarterly business review, they can run independently.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- TRACK C -->
+  <div class="phase-banner p3">
+    <div class="pb-tag">Track C &mdash; Train-the-Trainer</div>
+    <div class="pb-title">Cascade &amp; Coach</div>
+    <div class="pb-meta">5 to 6 Sessions &middot; 2 Hours Each &middot; Selected Secure Power Trainers &amp; Enablement Team</div>
+    <div class="pb-desc">For trainers expected to operate at an intermediate level and confidently cascade Tracks A and B internally once the centralised sessions are complete. Built around facilitation skill, not just content recall.</div>
+  </div>
+
+  <div class="modules-section">
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 01</div>
+          <div class="module-title">Becoming an AI Trainer &mdash; Mastering the Content</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">A trainer's-eye walkthrough of every Track A and Track B module, including the questions participants are most likely to ask at each maturity level.</div>
+        <div class="module-topics">
+          <div class="topic-item">Deep dive into all Track A and Track B content, session by session</div>
+          <div class="topic-item">Anticipating the most common questions at basic, intermediate, and advanced levels</div>
+          <div class="topic-item">Where Secure Power-specific examples fit best in each module</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Trainers can explain every concept without relying on the slide deck as a script.</div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 02</div>
+          <div class="module-title">Facilitation Skills for AI Training</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">The craft of running a live AI session: pacing, live demonstration, and recovering gracefully when a tool does not behave as expected, including the deeper sessions like grounded data analysis and live automation builds.</div>
+        <div class="module-topics">
+          <div class="topic-item">Running a live AI demo confidently, including when it goes wrong</div>
+          <div class="topic-item">Pacing a 90-minute session for a mixed-maturity room</div>
+          <div class="topic-item">Handling skeptical or technical participants who push back on accuracy, without losing the room</div>
+          <div class="topic-item">Practice teach-back of one module with peer feedback</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Trainers leave comfortable improvising, not just executing a script.</div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 03</div>
+          <div class="module-title">Coaching Cascade &mdash; Internal Teams Track</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Trainers practice-deliver Track A sessions to each other, including the automation-building session, the hardest one to facilitate live, with structured feedback before they face a live internal audience.</div>
+        <div class="module-topics">
+          <div class="topic-item">Practice delivery of all four Track A modules with peer and facilitator feedback</div>
+          <div class="topic-item">Troubleshooting a deliberately broken automation live, in front of peers</div>
+          <div class="topic-item">Common internal-team objections and how to handle them</div>
+          <div class="topic-item">Contextualising examples to each business unit's reality</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Trainers can confidently run the most advanced session in Track A, not just the easy ones.</div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 04</div>
+          <div class="module-title">Coaching Cascade &mdash; Channel Partner Track</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">The same practice-and-feedback approach applied to Track B, with attention to the wider range of partner AI maturity and how to redirect a session that's losing the room.</div>
+        <div class="module-topics">
+          <div class="topic-item">Practice delivery of all four Track B modules with peer and facilitator feedback</div>
+          <div class="topic-item">Adapting content to partner AI-maturity variance</div>
+          <div class="topic-item">Partner-specific objection handling: ROI skepticism, tool overwhelm, time pressure</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Trainers are ready to cascade Track B independently, including to skeptical audiences.</div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 05</div>
+          <div class="module-title">Building &amp; Using the Trainer Toolkit</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Equips trainers with materials they can lean on after the engagement ends, not just memory of the sessions.</div>
+        <div class="module-topics">
+          <div class="topic-item">Trainer guide walkthrough and facilitation notes</div>
+          <div class="topic-item">Practice exercises and a certification rubric</div>
+          <div class="topic-item">An office-hours playbook for post-session support requests</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Trainers leave with a reusable toolkit, not just notes from the sessions.</div>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="module-num">Session 06 &middot; Certification</div>
+          <div class="module-title">Mock Session &amp; Readiness Review</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Each trainer delivers a short mock segment in front of peers and the facilitator, with a clear readiness sign-off before they cascade live.</div>
+        <div class="module-topics">
+          <div class="topic-item">A 20-minute mock segment delivered by each trainer</div>
+          <div class="topic-item">Peer and facilitator feedback against the certification rubric</div>
+          <div class="topic-item">Final readiness sign-off</div>
+        </div>
+        <div class="module-outcome"><strong>Outcome:</strong> Secure Power has a certified internal trainer pool ready to cascade the programme without external support.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- SECURE POWER USE CASES -->
+  <div class="section-header">
+    <div class="section-eyebrow">Business Contextualisation</div>
+    <h2 class="section-title">10 Secure Power &amp; channel-specific use cases</h2>
+  </div>
+
+  <div class="dept-section">
+    <div class="dept-grid">
+      <div class="dept-card">
+        <div class="dept-header"><div class="dept-name">Built Into Every Track</div></div>
+        <div class="dept-body">
+          <div class="dept-row"><div class="dept-row-title">UPS &amp; Critical Power Proposal Narratives</div><div class="dept-row-desc">Turning technical specifications into customer-ready proposal language, without exposing pricing or discount data to public tools.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Data Center &amp; Edge Customer FAQ Drafting</div><div class="dept-row-desc">AI-drafted, human-reviewed responses to common data center and edge infrastructure customer questions.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Quarterly Partner Business Review Decks</div><div class="dept-row-desc">Building partner review presentations from sales data summaries using Copilot and Claude.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Grounded Partner Performance Analysis</div><div class="dept-row-desc">AI-assisted analysis of anonymised partner data, tied to actual numbers, used to prepare for business reviews.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Channel Marketing Campaign Calendars</div><div class="dept-row-desc">Quarter-wise campaign plans for partner promotions on UPS, edge, and services solutions.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Lead Segmentation for Edge Infrastructure Prospects</div><div class="dept-row-desc">AI-assisted segmentation by site type, criticality tier, and deal size.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Stuck-Deal Funnel Analysis</div><div class="dept-row-desc">AI-flagged stalled opportunities with suggested next steps for partner account managers.</div></div>
+          <div class="dept-row"><div class="dept-row-title">WhatsApp &amp; Email Cascades for Partner Updates</div><div class="dept-row-desc">AI-drafted cascade messages for new programme rollouts and training updates.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Service &amp; Maintenance Renewal Sequences</div><div class="dept-row-desc">Personalised, AI-generated renewal and follow-up sequences for service contracts.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Competitive Positioning One-Pagers</div><div class="dept-row-desc">AI-assisted comparison notes partner sales teams can use live in customer conversations.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Partner Onboarding &amp; Training Content</div><div class="dept-row-desc">AI-assisted creation of onboarding material for new partners joining the channel ecosystem.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- TOOL STACK -->
+  <div class="section-header">
+    <div class="section-eyebrow">Recommended Tool Stack</div>
+    <h2 class="section-title">The right tools, kept deliberately simple</h2>
+  </div>
+
+  <div class="dept-section">
+    <div class="dept-grid">
+
+      <div class="dept-card">
+        <div class="dept-header"><div class="dept-name">Internal Teams &mdash; Schneider Electric</div></div>
+        <div class="dept-body">
+          <div class="dept-row"><div class="dept-row-title">Microsoft Copilot &mdash; Primary</div><div class="dept-row-desc">Embedded in Outlook, Word, Excel, and Teams, the default tool for daily drafting, meeting recaps, and Excel analysis on the Microsoft 365 stack.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Claude &mdash; Supporting</div><div class="dept-row-desc">Layered in for deeper research, grounded data analysis, and automation building once teams move past the basics.</div></div>
+          <div class="dept-row"><div class="dept-row-title">ChatGPT Enterprise &mdash; Secondary</div><div class="dept-row-desc">Available where licensed, for broader research and content drafting.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Gemini &mdash; Secondary</div><div class="dept-row-desc">Available where licensed, for Google Workspace-native tasks where applicable.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Canva, Gamma, Perplexity &mdash; Optional</div><div class="dept-row-desc">Discussed as enrichment tools for research, decks, and visuals, never positioned as mandatory for internal users.</div></div>
+        </div>
+      </div>
+
+      <div class="dept-card">
+        <div class="dept-header"><div class="dept-name">Channel Partner Organisations &mdash; Flexible Stack</div></div>
+        <div class="dept-body">
+          <div class="dept-row"><div class="dept-row-title">Claude, ChatGPT, or Gemini</div><div class="dept-row-desc">Whichever the partner already has access to. Everyday writing, customer communication, first drafts.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Perplexity</div><div class="dept-row-desc">Cited research for competitive intelligence and market context.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Canva (with AI tools)</div><div class="dept-row-desc">Marketing visuals, social posts, and simple campaign creative.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Gamma</div><div class="dept-row-desc">Fast partner business review decks and proposal presentations.</div></div>
+          <div class="dept-row"><div class="dept-row-title">WhatsApp Business + a lightweight AI copy assistant</div><div class="dept-row-desc">Cascade messaging for marketing and lead nurture at scale.</div></div>
+          <div class="dept-row"><div class="dept-row-title">Zapier or Make &mdash; Optional, advanced partners only</div><div class="dept-row-desc">Light automation for recurring follow-ups, introduced only in Session 4 of Track B.</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- RESPONSIBLE AI -->
+  <div class="notes-section">
+    <h3>Responsible AI &amp; Data Confidentiality</h3>
+    <div class="note-item">A two-tier data rule runs through every session: enterprise-licensed tools under Secure Power's own data terms may carry verified internal context, while public or free-tier tools must never receive confidential data, including customer names, partner names, pricing, discounts, contracts, or internal strategy.</div>
+    <div class="note-item">Hallucination discipline is taught as a habit, not a warning: every AI-generated output is reviewed by a human before it reaches a customer or partner, and every number or technical claim is checked against the source document.</div>
+    <div class="note-item">An output validation checklist is built into the hands-on exercises in every session, so the habit forms during training rather than being explained once and forgotten.</div>
+    <div class="note-item">Partner organisations are coached on the same confidentiality principles for their own customer and pricing data, even though their tool stack is intentionally more flexible than the internal stack.</div>
+  </div>
+
+  <!-- INCLUSIONS -->
+  <div class="inclusions">
+    <h3>What Every Track Receives</h3>
+    <div class="inclusions-grid">
+      <div class="inclusion-item"><span class="tick">&check;</span><span>Role-specific C.R.A.F.T. prompt libraries for sales, marketing, BD, ops, and partner-owner roles</span></div>
+      <div class="inclusion-item"><span class="tick">&check;</span><span>Partner business review, campaign calendar, lead generation, and funnel review templates</span></div>
+      <div class="inclusion-item"><span class="tick">&check;</span><span>WhatsApp and email cascade examples ready to adapt</span></div>
+      <div class="inclusion-item"><span class="tick">&check;</span><span>Responsible AI checklist for public tool usage</span></div>
+      <div class="inclusion-item"><span class="tick">&check;</span><span>Trainer guide, facilitation notes, and certification rubric for Track C</span></div>
+      <div class="inclusion-item"><span class="tick">&check;</span><span>30/60/90-day adoption measurement template and feedback format</span></div>
+    </div>
+  </div>
+
+  <!-- DELIVERY -->
+  <div class="section-header">
+    <div class="section-eyebrow">Delivery &amp; Engagement</div>
+    <h2 class="section-title">How the programme is delivered</h2>
+  </div>
+
+  <div class="delivery-table">
+    <div class="delivery-row">
+      <div class="delivery-label">Format</div>
+      <div class="delivery-value">Online by default for all centralised sessions, given the distributed internal and partner audience. Hybrid or onsite available on request at additional cost for travel and logistics.</div>
+    </div>
+    <div class="delivery-row">
+      <div class="delivery-label">Customisation</div>
+      <div class="delivery-value">Every example drawn from Secure Power's channel ecosystem: UPS, data centers, edge infrastructure, services, and partner business reviews. No generic case studies.</div>
+    </div>
+    <div class="delivery-row">
+      <div class="delivery-label">Hands-On Ratio</div>
+      <div class="delivery-value">Every centralised session runs at roughly 55% live demonstration and participant practice, working on real or representative tasks rather than hypothetical ones.</div>
+    </div>
+    <div class="delivery-row">
+      <div class="delivery-label">Train-the-Trainer Readiness</div>
+      <div class="delivery-value">Trainers leave Track C with a tested toolkit and a mock-session sign-off, not just notes from watching the central sessions.</div>
+    </div>
+    <div class="delivery-row">
+      <div class="delivery-label">Geography</div>
+      <div class="delivery-value">Designed India-first, but built to be geography-agnostic so it can extend to additional regions and partner geographies as a phase 2 rollout.</div>
+    </div>
+    <div class="delivery-row">
+      <div class="delivery-label">Measurement</div>
+      <div class="delivery-value">30/60/90-day adoption milestones agreed before delivery begins, with a participant feedback format and a time-saving/use-case tracking template included.</div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ABOUT / FACILITATOR -->
+  <div class="about-section">
+    <div class="about-header">
+      <div class="avatar">RJ</div>
+      <div>
+        <div class="about-name">Rishi Jain</div>
+        <div class="about-title-line">Founder, Digital Scholar &middot; Lead Facilitator &middot; AI Transformation Leader</div>
+      </div>
+    </div>
+    <p>Rishi Jain is the Co-Founder of Digital Scholar, recognised as the Best Digital Marketing Institute in India in 2024 by Elets. He started his entrepreneurial journey at 24 and has since delivered corporate AI training to teams at Deloitte, Lakme, Publicis Sapient, Axis Bank, Atlas Copco, Access Bank, IDP Education, UTI Mutual Fund, Autodesk, and over 50 other organisations across banking, FMCG, manufacturing, consumer healthcare, and edtech.</p>
+    <p>His training is not theoretical. Every session is built around live demonstrations, real workflows, and exercises participants use the same day. He does not teach tools in isolation. He teaches how to delegate work to AI, then proves it live in the room.</p>
+    <p style="margin-top:20px; font-size:13px; color:rgba(255,255,255,0.45);">For the partner-track sessions across multiple regional batches, Digital Scholar's senior training pod co-delivers under Rishi's direct review and frameworks. Full profiles for the specific facilitators assigned to each batch will be shared once cohort sizes and geographies are confirmed.</p>
+    <div class="about-stats">
+      <div class="astat"><div class="aval">50+</div><div class="albl">Corporate Clients Trained</div></div>
+      <div class="astat"><div class="aval">3 Levels</div><div class="albl">AI Mastery Framework</div></div>
+      <div class="astat"><div class="aval">20+</div><div class="albl">AI Tools Taught Live</div></div>
+      <div class="astat"><div class="aval">30/60/90</div><div class="albl">Day KPI Milestones</div></div>
+    </div>
+  </div>
+
+  <!-- RELEVANT EXPERIENCE -->
+  <div class="notes-section">
+    <h3>Relevant Experience &amp; Sample Recordings</h3>
+    <div class="note-item">Prior enterprise and B2B engagements include Deloitte, Lakme, Publicis Sapient, Axis Bank, Atlas Copco, Access Bank, IDP Education, UTI Mutual Fund, and Autodesk, alongside channel and partner-facing programmes for organisations including Dot &amp; Key Skincare and Zero Gravity Communications.</div>
+    <div class="note-item">2 to 3 sample recordings and demo snippets from prior corporate AI training sessions will be shared as a separate attachment alongside this proposal, for content, depth, and facilitation-style validation.</div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- COMMERCIALS -->
+  <div class="section-header">
+    <div class="section-eyebrow">Commercial Proposal</div>
+    <h2 class="section-title">Investment &amp; cost breakup</h2>
+  </div>
+
+  <div class="cost-table">
+    <div class="cost-row">
+      <div class="cost-label">Track A &mdash; Internal Teams, Central Sessions<div class="cost-desc">4 sessions &times; 90 minutes, one cohort, online delivery</div></div>
+      <div class="cost-value">&#8377;6,00,000</div>
+    </div>
+    <div class="cost-row">
+      <div class="cost-label">Track B &mdash; Channel Partner, Central Sessions<div class="cost-desc">4 sessions &times; 90 minutes, one cohort, online delivery</div></div>
+      <div class="cost-value">&#8377;6,00,000</div>
+    </div>
+    <div class="cost-row">
+      <div class="cost-label">Track C &mdash; Train-the-Trainer Coaching<div class="cost-desc">5 to 6 sessions &times; 2 hours, certification included</div></div>
+      <div class="cost-value">&#8377;8,00,000</div>
+    </div>
+    <div class="cost-row">
+      <div class="cost-label">Content Customisation &amp; Secure Power Contextualisation<div class="cost-desc">One-time curriculum build across both tracks, use cases, and examples</div></div>
+      <div class="cost-value">&#8377;3,00,000</div>
+    </div>
+    <div class="cost-row">
+      <div class="cost-label">Templates &amp; Toolkits<div class="cost-desc">Prompt libraries, business review, campaign calendar, and funnel review templates, trainer guide, measurement template</div></div>
+      <div class="cost-value">&#8377;2,50,000</div>
+    </div>
+    <div class="cost-row total">
+      <div class="cost-label">Core Programme Investment<div class="cost-desc">Plus applicable GST. Travel and conveyance billed separately if onsite delivery is selected.</div></div>
+      <div class="cost-value">&#8377;25,50,000</div>
+    </div>
+  </div>
+
+  <div class="cost-table">
+    <div class="cost-row">
+      <div class="cost-label">Additional Partner Cohort<div class="cost-desc">Per extra batch of 4 sessions, for additional regions or partner groups beyond the first cohort</div></div>
+      <div class="cost-value">&#8377;4,50,000</div>
+    </div>
+    <div class="cost-row">
+      <div class="cost-label">Adoption Measurement &amp; Tracking Setup<div class="cost-desc">Dashboard structure and feedback survey design for ongoing adoption tracking</div></div>
+      <div class="cost-value">&#8377;1,50,000</div>
+    </div>
+    <div class="cost-row">
+      <div class="cost-label">Post-90-Day Trainer Refresher<div class="cost-desc">1 session &times; 2 hours, after the initial 90-day adoption window</div></div>
+      <div class="cost-value">&#8377;1,25,000</div>
+    </div>
+  </div>
+
+  <div class="notes-section">
+    <h3>How These Figures Should Be Read</h3>
+    <div class="note-item">These are indicative figures based on the scope described, intended to support evaluation rather than serve as a final invoice. Final numbers depend on confirmed cohort sizes, number of partner batches and regions, and onsite versus online delivery, and will be locked in after a short scoping call.</div>
+    <div class="note-item">Optional add-ons are priced separately and are not included in the core programme total above.</div>
+  </div>
+
+  <div class="inclusions" style="margin-bottom: 40px;">
+    <h3>Payment Terms</h3>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px;">
+      <div style="background: var(--gold-pale); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;">
+        <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px;">First Instalment</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 6px;">50%</div>
+        <div style="font-size: 13px; color: var(--ink-soft); line-height: 1.6;">Advance payment along with the signed contract, to confirm the engagement and block delivery dates.</div>
+      </div>
+      <div style="background: var(--gold-pale); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;">
+        <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px;">Second Instalment</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 6px;">50%</div>
+        <div style="font-size: 13px; color: var(--ink-soft); line-height: 1.6;">Balance due two weeks before the first session of Track A commences.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSUMPTIONS -->
+  <div class="notes-section">
+    <h3>Assumptions &amp; Dependencies</h3>
+    <div class="note-item">Cohort sizes and the number of partner batches or regional groups are confirmed before scheduling begins.</div>
+    <div class="note-item">Secure Power names a programme sponsor who can confirm participant lists, tool access, and scheduling for both internal and partner sessions.</div>
+    <div class="note-item">Tool access for Copilot, Claude, ChatGPT Enterprise, or Gemini is confirmed before sessions begin, wherever those tools are used in internal sessions; Digital Scholar does not procure licenses on Secure Power's behalf.</div>
+    <div class="note-item">Recording rights for internal sessions, where Secure Power wants them retained for cascade reference, are agreed before delivery.</div>
+    <div class="note-item">Partner data shared during sessions for live exercises is anonymised or hypothetical unless the partner organisation explicitly consents otherwise.</div>
+  </div>
+
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">Rishi Jain &middot; Digital Scholar</div>
+  <div class="footer-links">
+    <a href="mailto:bde@digitalscholar.in">bde@digitalscholar.in</a>
+    <a href="https://digitalscholar.in/corporate-training-2/" target="_blank">digitalscholar.in</a>
+    <a href="https://www.linkedin.com/in/rrishijain/" target="_blank">linkedin.com/in/rrishijain</a>
+  </div>
+  <div class="footer-copy">Schneider Electric Secure Power &times; Digital Scholar | AI Enablement Programme | Confidential</div>
+</div>
+
+</body>
+</html>
